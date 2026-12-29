@@ -1,0 +1,63 @@
+dataset,column,nulls,pct
+affordability,MSI Type,17442,81.9
+affordability,"Cost of Attendance: In State, On Campus",12175,57.2
+affordability,Cost of Attendance: Out of State,6749,31.7
+affordability,Cost of Attendance: In State,6749,31.7
+affordability,Cost of Attendance: In District,6749,31.7
+affordability,Admissions Website,2069,9.7
+affordability,Weekly Hours to Close Gap: Center-Based Care,1571,7.4
+affordability,Weekly Hours to Close Gap: Home-Based Care,1571,7.4
+affordability,Student Parent Affordability Gap: Home-Based Care,1571,7.4
+affordability,Student Parent Affordability Gap: Center-Based Care,1571,7.4
+affordability,100% TTD Student Parent Affordability Gap: Center-Based Care,1571,7.4
+affordability,100% TTD Student Parent Affordability Gap: Home-Based Care,1571,7.4
+affordability,150% TTD Student Parent Affordability Gap: Home-Based Care,1571,7.4
+affordability,150% TTD Student Parent Affordability Gap: Center-Based Care,1571,7.4
+affordability,Affordability Gap (net price minus income earned working 10 hrs at min wage),1196,5.6
+affordability,Weekly Hours to Close Gap,1196,5.6
+affordability,150% TTD Affordability Gap,1196,5.6
+affordability,Student Family Earnings Ceiling,1187,5.6
+affordability,100% TTD Affordability Gap,1196,5.6
+affordability,Net Price,1187,5.6
+affordability,Annual Home-Based Child Care Cost,405,1.9
+affordability,Adjusted Monthly Center-Based Child Care Cost,405,1.9
+affordability,Adjusted Monthly Home-Based Child Care Cost,405,1.9
+affordability,Monthly Home-Based Child Care Cost,405,1.9
+affordability,Region,405,1.9
+affordability,Adjusted Annual Home-Based Child Care Cost,405,1.9
+affordability,Sub Region,405,1.9
+affordability,Sub Region #,405,1.9
+affordability,State,405,1.9
+affordability,Annual Center-Based Child Care Cost,405,1.9
+affordability,Adjusted Annual Center-Based Child Care Cost,405,1.9
+affordability,Region #,405,1.9
+affordability,Monthly Center-Based Child Care Cost,405,1.9
+affordability,MSI Status,267,1.3
+affordability,PBI,267,1.3
+affordability,ANNHI,267,1.3
+affordability,HBCU,267,1.3
+affordability,TRIBAL,267,1.3
+affordability,AANAPII,267,1.3
+affordability,HSI,267,1.3
+affordability,NANTI,267,1.3
+affordability,Highest Degree Offered Name,30,0.1
+affordability,Institution Level Name,30,0.1
+affordability,Highest Level Offered Name,31,0.1
+affordability,Annual Income Estimate,9,0.0
+affordability,Average Work Study Award,5,0.0
+affordability,Income Earned from Working 10 Hours a Week at State's Minimum Wage,9,0.0
+affordability,State Minimum Wage,9,0.0
+affordability,Degree of Localization Name,9,0.0
+affordability,County Name,9,0.0
+reviews,questions_answers,980,98.0
+reviews,fid_location,951,95.1
+reviews,category,951,95.1
+reviews,photos,748,74.8
+reviews,profile_pic_url,444,44.4
+reviews,place_general_rating,444,44.4
+reviews,overall_place_riviews,444,44.4
+reviews,review_details,246,24.6
+reviews,photos_by_reviewer,159,15.9
+reviews,review,110,11.0
+reviews,response_date,79,7.9
+reviews,response_of_owner,79,7.9

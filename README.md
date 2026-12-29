@@ -1,36 +1,49 @@
-# College access, affordability and health by US county
+# Who Can Actually Afford College?
 
-## Run it (VS Code)
-1. Install the Python and Jupyter extensions, then open the project folder.
-2. In the terminal:
-   ```
-   python3 -m venv .venv
-   source .venv/bin/activate        # Windows: .venv\Scripts\activate
-   pip install pandas numpy scikit-learn xgboost torch matplotlib seaborn openpyxl ipykernel
-   ```
-3. Put the data in the same folder: the Affordability `.xlsx`, `Health_Risk_Dataset.csv`, the reviews `.csv`,
-   and `analytic_data2025*.csv` from
-   https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation
-4. Open `pipeline.ipynb`, select the `.venv` kernel and Run All. The data center atlas downloads
-   automatically. Results land in `outputs/`.
+```
+college-affordability/
+├── data/
+│   ├── raw/                 original datasets (never edited)
+│   └── processed/           cleaned table
+├── src/
+│   ├── config.py            paths and settings
+│   ├── load_data.py         read each dataset
+│   ├── check_nulls.py       1. null report
+│   ├── clean.py             2. clean and fill categories
+│   ├── eda.py               3. summaries and figures
+│   ├── features.py          model table, split, imputation and encoding
+│   ├── torch_model.py       PyTorch network
+│   ├── train_models.py      4. baseline, linear, logistic, XGBoost, PyTorch
+│   └── evaluate.py          5. test metrics, fairness, worst errors
+├── outputs/
+│   ├── figures/             charts
+│   ├── results/             metrics and saved models
+│   └── tableau/             CSVs to connect in Tableau
+├── main.py                  runs every step
+└── requirements.txt
+```
 
-## Tableau (connect to the files in `outputs/`)
-| Sheet | File | Build |
-|---|---|---|
-| Gap by family income | affordability_by_income.csv | `income_ceiling` (discrete) on Columns, `median_weekly_hours` on Rows, bars |
-| County map | county_master.csv | Set `fips` to geographic role County; color by `some_college`; tooltip: income, gap, poor_health |
-| Income vs college | county_master.csv | `median_income` on Columns, `some_college` on Rows, `fips` on Detail, add trend line |
-| Water and health | county_master.csv | `water_violation` on Columns, `AVG(poor_health)` on Rows; filter by income |
-| Data centers | county_master.csv | Scatter `dc_count` vs `median_income`, `county` on Detail |
-| Model errors | test_predictions.csv | Map `fips`, color by `error` (diverging palette) |
+## Run in VS Code
+Open the `college-affordability` folder, then in the terminal:
 
-Combine the sheets into a dashboard with `state` as a filter.
+```
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
 
-## Data decisions and limits
-- Gap = net price minus earnings from 10 hours a week at state minimum wage.
-- County gap = median across institutions for families earning up to $30k; imputed values are excluded.
-- Missing gaps are imputed (median by sector and income band) only in the institution table, and flagged.
-- `some_college` is adults aged 25-44 with some post-secondary education, not current enrollment.
-- Data center counts are atlas records (buildings, campuses, points), so a campus and its buildings may both count.
-- County data cannot show what happens to individual families, and correlation is not causation.
-- Health Risk (no location) and Reviews (unrelated businesses) are not joined.
+Run one step with `python -m src.clean` (or `src.eda`, `src.evaluate`, ...).
+To view datasets as tables, install the recommended Data Wrangler extension, then right-click a file and choose
+"Open in Data Wrangler". This works for `.csv` and `.xlsx`.
+
+## Models
+- `net_price`: yearly net price for families earning up to $30k (regression).
+- `high_burden`: needs more than 20 total work hours a week (classification).
+- Inputs: sector, state, degree level, size, locale, Carnegie class, coordinates, minority-serving flags. No cost columns.
+- 80/20 split grouped by institution name; XGBoost tuned with cross-validation on the training set only.
+
+## Notes
+- Records are institutions, not students, and are not weighted by enrollment.
+- Health risk and reviews data are only null-checked; they are not part of this story.
+- The reviews file holds reviewer names, so it is excluded from git.

@@ -1,0 +1,9 @@
+sector,records,median_gap,hours,parent_hours
+"Private for-profit, 2-year",487,16690.0,45.6,85.69
+"Private for-profit, 4-year or above",203,20182.0,52.4,89.23
+"Private for-profit, less-than 2-year",1258,12791.0,38.25,75.52
+"Private not-for-profit, 4-year or above",1203,12923.0,39.6,80.51
+"Private not-for-profit, less-than 2-year",49,12863.0,35.7,80.095
+"Public, 2-year",868,1218.5,12.95,50.13
+"Public, 4-year or above",755,4684.0,20.1,57.67
+"Public, less-than 2-year",172,8087.0,28.1,67.405
