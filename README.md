@@ -1,4 +1,27 @@
 # Who Can Actually Afford College?
+# Who Can Actually Afford College?
+
+An analysis of college affordability for U.S. families earning up to $30,000, built for UC Berkeley's 8th Annual Datathon for Social Good.
+
+## Key findings
+- 89% of institution records leave low-income families with an affordability gap (median $9,655 per year).
+- With center-based child care, 93% of records require more than 40 work hours a week, compared with 35% without.
+- Public 2-year colleges are the most manageable option, at a median of about 13 work hours a week.
+
+## Approach
+1. Check and clean the data with pandas.
+2. Explore affordability by family income, school type, state and student-parent status.
+3. Predict net price and high work burden using a sector baseline, linear and logistic models, XGBoost and PyTorch.
+4. Evaluate on held-out institutions, with error analysis by sector, region and HBCU status.
+
+## Results
+| Task | Sector baseline | XGBoost |
+|---|---|---|
+| Net price (RMSE, lower is better) | $6,802 | $6,026 |
+| High work burden (AUC, higher is better) | 0.834 | 0.908 |
+
+## Limitations
+The data describes institutions rather than individual students and is not weighted by enrollment, so it cannot show who attends college or why.
 
 ```
 college-affordability/
